@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Run tests when domain code changes",
+  "description": "Runs the test suite after domain, storage, i18n or test files are saved.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/domain/**/*.ts",
+      "src/storage/**/*.ts",
+      "src/i18n/**/*.ts",
+      "src/state/**/*.ts",
+      "tests/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run `npm test` in the project root. If a test fails, fix the cause in the source code (not by weakening the test) and run it again. Report the result in one line."
+  }
+}

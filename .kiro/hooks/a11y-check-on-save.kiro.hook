@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Accessibility check for UI components",
+  "description": "Reviews saved UI components against the accessibility rules in the design-system steering.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/ui/**/*.tsx", "src/features/**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the saved component against .kiro/steering/design-system.md: keyboard access and visible focus, accessible names from i18n, status not shown by color alone, reduced-motion fallback, no dangerouslySetInnerHTML, no hardcoded user-facing strings. Fix any violation and list what you changed."
+  }
+}

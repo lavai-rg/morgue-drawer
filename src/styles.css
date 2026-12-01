@@ -1,0 +1,52 @@
+:root {
+  --bg: #12161a;
+  --panel: #1c2228;
+  --steel: #8c99a6;
+  --text: #e6ecf1;
+  --glow: #9be3c1;
+  --danger: #c25b5b;
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.app__header h1 {
+  margin: 0 0 4px;
+  color: var(--glow);
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--steel);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--glow);
+  color: var(--glow);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
