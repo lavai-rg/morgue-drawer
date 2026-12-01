@@ -1,4 +1,4 @@
-﻿import {
+import {
   ageMonths,
   annualAmount,
   formatMoney,
@@ -11,6 +11,12 @@ import { LOCALES, translate, type TranslationKey } from "../../i18n";
 export const CERT_WIDTH = 1200;
 export const CERT_HEIGHT = 800;
 export const MAX_NAME_LENGTH = 40;
+/** Skull centre and half-height extents (it spans cy - 34 .. cy + 34). */
+export const SKULL_CY = 108;
+export const SKULL_BOTTOM = SKULL_CY + 34;
+/** Baseline of the title line, chosen so the title cap height clears the skull by about 20px. */
+export const TITLE_Y = 205;
+export const TITLE_DIVIDER_Y = 226;
 export const CAUSE_KEYS = [
   "cert.cause.0",
   "cert.cause.1",
@@ -91,13 +97,13 @@ export function certificateLayout(
   const cx = CERT_WIDTH / 2;
 
   const lines: LayoutLine[] = [
-    { role: "title", text: t("cert.title"), x: cx, y: 190, size: 54, align: "center" },
-    { role: "label", text: t("cert.certifies"), x: cx, y: 260, size: 24, align: "center" },
+    { role: "title", text: t("cert.title"), x: cx, y: TITLE_Y, size: 54, align: "center" },
+    { role: "label", text: t("cert.certifies"), x: cx, y: 275, size: 24, align: "center" },
     {
       role: "name",
       text: truncateName(sub.name),
       x: cx,
-      y: 325,
+      y: 338,
       size: 44,
       align: "center",
     },
@@ -107,7 +113,7 @@ export function certificateLayout(
         amount: formatMoney(monthlyAmount(sub.amount, sub.cycle), sub.currency, locale),
       }),
       x: cx,
-      y: 400,
+      y: 405,
       size: 28,
       align: "center",
     },
@@ -115,23 +121,23 @@ export function certificateLayout(
       role: "body",
       text: t("cert.age", { months }),
       x: cx,
-      y: 445,
+      y: 450,
       size: 28,
       align: "center",
     },
-    { role: "body", text: t("cert.date", { date }), x: cx, y: 490, size: 28, align: "center" },
+    { role: "body", text: t("cert.date", { date }), x: cx, y: 495, size: 28, align: "center" },
     {
       role: "body",
       text: t("cert.savings", {
         amount: formatMoney(annualAmount(sub.amount, sub.cycle), sub.currency, locale),
       }),
       x: cx,
-      y: 535,
+      y: 540,
       size: 28,
       align: "center",
     },
-    { role: "label", text: t("cert.causeLabel"), x: cx, y: 600, size: 22, align: "center" },
-    { role: "cause", text: t(causeKeyFor(sub.id)), x: cx, y: 645, size: 32, align: "center" },
+    { role: "label", text: t("cert.causeLabel"), x: cx, y: 603, size: 22, align: "center" },
+    { role: "cause", text: t(causeKeyFor(sub.id)), x: cx, y: 648, size: 32, align: "center" },
     { role: "signature", text: t("cert.signature"), x: cx, y: 710, size: 24, align: "center" },
   ];
   return { width: CERT_WIDTH, height: CERT_HEIGHT, lines };

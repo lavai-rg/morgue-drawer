@@ -1,4 +1,10 @@
-﻿import type { CertificateLayout, LayoutLine, LineRole } from "./layout";
+import {
+  SKULL_CY,
+  TITLE_DIVIDER_Y,
+  type CertificateLayout,
+  type LayoutLine,
+  type LineRole,
+} from "./layout";
 
 const SERIF = 'Georgia, "Times New Roman", Times, serif';
 
@@ -113,14 +119,14 @@ export function renderCertificate(layout: CertificateLayout): Promise<Blob> {
       }
       ctx.stroke();
 
-      drawSkull(ctx, w / 2, 110);
+      drawSkull(ctx, w / 2, SKULL_CY);
 
       // Divider under the title.
       ctx.strokeStyle = GLOW;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(w / 2 - 200, 212);
-      ctx.lineTo(w / 2 + 200, 212);
+      ctx.moveTo(w / 2 - 200, TITLE_DIVIDER_Y);
+      ctx.lineTo(w / 2 + 200, TITLE_DIVIDER_Y);
       ctx.stroke();
 
       for (const line of layout.lines) drawLine(ctx, line);

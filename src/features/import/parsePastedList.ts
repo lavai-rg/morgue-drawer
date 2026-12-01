@@ -51,18 +51,74 @@ export const defaultFactory: SubscriptionFactory = {
 
 type AmountResult = { ok: true; minor: number } | { ok: false; code: ParseErrorCode };
 
-/** Convert a major-unit decimal string to minor units without floating point. */
+/** Digits in groups of three joined by one repeated separator ("1.234.567"). No leading zero group. */
+function isGrouped(s: string): boolean {
+  if (!/^[1-9]\d{0,2}(?:[.,]\d{3})+$/.test(s)) return false;
+  const seps = s.replace(/\d/g, "");
+  return seps.split("").every((c) => c === seps[0]);
+}
+
+function isWholePart(s: string): boolean {
+  return /^\d+$/.test(s) || isGrouped(s);
+}
+
+/**
+ * Convert a major-unit amount string to minor units without floating point.
+ *
+ * - IDR (0 decimals): "." or "," is only valid as a thousands separator, in groups of exactly 3
+ *   digits ("54.000", "54,000", "1.234.567"). Anything else with a separator is too_many_decimals.
+ * - USD: the LAST "," or "." followed by 1-2 digits is the decimal separator; the other character
+ *   may group thousands ("1,234.56", "1.234,56", "9,99"). A lone separator followed by 3 or more
+ *   digits ("1.234", "1,234") is ambiguous and rejected as too_many_decimals. A repeated separator
+ *   with 3-digit groups ("1.234.567") is read as thousands.
+ */
 export function parseAmount(input: string, currency: Currency): AmountResult {
-  const m = /^(\d{1,15})(?:\.(\d+))?$/.exec(input);
-  if (!m) return { ok: false, code: "invalid_amount" };
-  const whole = m[1] ?? "";
-  const frac = m[2] ?? "";
+  if (!/^\d[\d.,]*\d$|^\d$/.test(input)) return { ok: false, code: "invalid_amount" };
   const digits = DECIMALS[currency];
-  if (frac.length > digits) return { ok: false, code: "too_many_decimals" };
+  let whole: string;
+  let frac = "";
+  const last = Math.max(input.lastIndexOf("."), input.lastIndexOf(","));
+  if (last < 0) {
+    whole = input;
+  } else {
+    const head = input.slice(0, last);
+    const tail = input.slice(last + 1);
+    const sep = input.charAt(last);
+    if (digits === 0 && isGrouped(input)) {
+      whole = input.replace(/[.,]/g, "");
+    } else if (digits > 0 && tail.length <= digits) {
+      // Thousands in the head must use the other separator character.
+      if (!isWholePart(head) || head.includes(sep)) {
+        return { ok: false, code: "invalid_amount" };
+      }
+      whole = head.replace(/[.,]/g, "");
+      frac = tail;
+    } else if (digits > 0 && tail.length === 3 && isGrouped(input) && /[.,].*[.,]/.test(input)) {
+      whole = input.replace(/[.,]/g, "");
+    } else if (isWholePart(head) && !(tail.length === 3 && /[.,]/.test(head))) {
+      return { ok: false, code: "too_many_decimals" };
+    } else {
+      return { ok: false, code: "invalid_amount" };
+    }
+  }
+  if (whole.length > 15) return { ok: false, code: "invalid_amount" };
   const minor = Number(whole + frac.padEnd(digits, "0"));
   if (!Number.isSafeInteger(minor)) return { ok: false, code: "amount_too_large" };
   if (minor <= 0) return { ok: false, code: "non_positive_amount" };
   return { ok: true, minor };
+}
+/**
+ * A comma may be part of the amount ("Netflix, 9,99" or "Vidio, 54,000"). Digit-only fields right
+ * after the amount cannot be cycles, so they are glued back onto the amount with ",".
+ */
+function mergeAmountParts(parts: string[]): string[] {
+  const out = parts.slice(0, 2);
+  let i = 2;
+  while (out.length === 2 && i < parts.length && /^\d+$/.test(parts[i] ?? "") && /^\d/.test(out[1] ?? "")) {
+    out[1] = `${out[1]},${parts[i]}`;
+    i++;
+  }
+  return out.concat(parts.slice(i));
 }
 
 /** Parse "name, amount[, cycle]" lines. Never throws. */
@@ -94,7 +150,7 @@ export function parsePastedList(
       errors.push({ line: lineNo, code: "line_too_long" });
       continue;
     }
-    const parts = raw.split(",").map((p) => p.trim());
+    const parts = mergeAmountParts(raw.split(",").map((p) => p.trim()));
     if (parts.length > 3) {
       errors.push({ line: lineNo, code: "too_many_fields" });
       continue;

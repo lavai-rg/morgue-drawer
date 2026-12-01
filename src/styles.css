@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --bg: #12161a;
   --panel: #1c2228;
   --panel-2: #232b32;
@@ -466,6 +466,56 @@ a:focus-visible {
   color: var(--amber);
 }
 
+/* Open drawer spans the whole grid row and lays its interior out in columns. */
+.room__grid > li:has(.drawer--open) {
+  grid-column: 1 / -1;
+}
+
+.drawer__main {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: 20px 28px;
+  align-items: start;
+}
+
+.drawer__status > :first-child {
+  margin-top: 6px;
+}
+
+.drawer__controls {
+  min-width: 0;
+}
+
+.drawer__controls .drawer__actions {
+  margin-top: 0;
+}
+
+.drawer__hint {
+  margin: 12px 0 0;
+}
+
+.drawer__side {
+  min-width: 0;
+}
+
+/* With the autopsy panel open: status and actions stack on the left, the panel takes the right. */
+.drawer__tray--autopsy {
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  gap: 20px 28px;
+  align-items: start;
+}
+
+.drawer__tray--autopsy .drawer__main {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 720px) {
+  .drawer__main,
+  .drawer__tray--autopsy {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 480px) {
   .room__grid {
     grid-template-columns: 1fr;
@@ -493,4 +543,19 @@ a:focus-visible {
   .drawer--open .drawer__interior {
     transition-delay: 0s;
   }
+}
+
+/* Placeholders and disabled controls keep at least 4.5:1 against their backgrounds. */
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: not-allowed;
 }

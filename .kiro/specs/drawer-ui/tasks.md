@@ -1,4 +1,4 @@
-# Tasks: Drawer UI
+﻿# Tasks: Drawer UI
 
 Depends on: morgue-core S-3, S-4, S-7.
 
@@ -9,4 +9,4 @@ Depends on: morgue-core S-3, S-4, S-7.
 - [x] U-5 `AddBodyForm` and `PasteImport` with localized validation errors
 - [x] U-6 `AutopsyPanel` with offline templates (en, id) and copy button
 - [x] U-7 Zombie style and the "Still charging?" flow
-- [ ] U-8 Accessibility pass: focus order, names, contrast, keyboard-only walkthrough
+- [x] U-8 Accessibility pass: focus order, names, contrast, keyboard-only walkthrough

@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { Subscription } from "../src/domain";
 import { certEn } from "../src/i18n/parts/cert.en";
 import { certId } from "../src/i18n/parts/cert.id";
@@ -8,6 +8,8 @@ import {
   CAUSE_KEYS,
   causeKeyFor,
   certificateLayout,
+  SKULL_BOTTOM,
+  SKULL_CY,
   truncateName,
 } from "../src/features/certificate/layout";
 import { filenameSlug } from "../src/features/certificate/DownloadButton";
@@ -64,6 +66,16 @@ describe("certificateLayout", () => {
     const all = texts(certificateLayout(sub({ declaredDeadAt: undefined }), "en", NOW)).join("\n");
     expect(all).toContain("June 15, 2026");
     expect(all).toContain("17 months");
+  });
+
+  it("keeps the skull fully above the title with a clear gap", () => {
+    const lines = certificateLayout(sub(), "en", NOW).lines;
+    const title = lines.find((l) => l.role === "title");
+    expect(title).toBeDefined();
+    // Cap height of a serif face is roughly 0.75 of the font size.
+    const titleTop = (title?.y ?? 0) - (title?.size ?? 0) * 0.75;
+    expect(titleTop - SKULL_BOTTOM).toBeGreaterThanOrEqual(20);
+    expect(SKULL_CY - 34).toBeGreaterThan(64);
   });
 
   it("keeps every line inside the canvas", () => {
