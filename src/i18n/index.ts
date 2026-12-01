@@ -4,6 +4,11 @@ import { id } from "./id";
 
 export type { TranslationKey };
 
+export type TFn = (
+  key: TranslationKey,
+  vars?: Record<string, string | number>,
+) => string;
+
 export const DICTIONARIES: Record<Language, Record<TranslationKey, string>> = {
   en,
   id,

@@ -1,4 +1,11 @@
+import { uiEn } from "./parts/ui.en";
+import { autopsyEn } from "./parts/autopsy.en";
+import { certEn } from "./parts/cert.en";
+
 export const en = {
+  ...uiEn,
+  ...autopsyEn,
+  ...certEn,
   "app.title": "Morgue Drawer",
   "app.tagline": "Pull a drawer. Meet the subscription you forgot.",
   "lang.switch": "Language",

@@ -1,6 +1,12 @@
 import type { TranslationKey } from "./en";
+import { uiId } from "./parts/ui.id";
+import { autopsyId } from "./parts/autopsy.id";
+import { certId } from "./parts/cert.id";
 
 export const id: Record<TranslationKey, string> = {
+  ...uiId,
+  ...autopsyId,
+  ...certId,
   "app.title": "Morgue Drawer",
   "app.tagline": "Tarik laci. Temui langganan yang kamu lupakan.",
   "lang.switch": "Bahasa",
