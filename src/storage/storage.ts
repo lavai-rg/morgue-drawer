@@ -1,17 +1,11 @@
-import type { AppState, Currency, Language } from "../domain/types";
+import type { AppState } from "../domain/types";
+import { validateState } from "./validate";
 
 export const STORAGE_KEY = "morgue-drawer:v1";
 const MAX_IMPORT_BYTES = 1_000_000;
 
 export function defaultState(): AppState {
   return { version: 1, language: "en", currency: "USD", subscriptions: [] };
-}
-
-function isLanguage(v: unknown): v is Language {
-  return v === "en" || v === "id";
-}
-function isCurrency(v: unknown): v is Currency {
-  return v === "USD" || v === "IDR";
 }
 
 /** Validate untrusted JSON (from storage or import). Returns null when invalid. */
@@ -23,13 +17,7 @@ export function parseState(raw: string): AppState | null {
   } catch {
     return null;
   }
-  if (typeof data !== "object" || data === null) return null;
-  const d = data as Record<string, unknown>;
-  if (d.version !== 1) return null;
-  if (!isLanguage(d.language) || !isCurrency(d.currency)) return null;
-  if (!Array.isArray(d.subscriptions)) return null;
-  // Deep validation of each subscription is added by the storage spec (task S-3).
-  return data as AppState;
+  return validateState(data);
 }
 
 export function serializeState(state: AppState): string {
