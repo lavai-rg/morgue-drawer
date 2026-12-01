@@ -1,0 +1,72 @@
+﻿.autopsy {
+  background: var(--panel);
+  border: 1px solid var(--steel);
+  padding: 16px;
+  color: var(--text);
+}
+
+.autopsy:focus-visible {
+  outline: 2px solid var(--glow);
+}
+
+.autopsy__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.autopsy__title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--glow);
+  overflow-wrap: anywhere;
+}
+
+.autopsy__category {
+  color: var(--steel);
+  margin: 8px 0;
+}
+
+.autopsy__steps {
+  border: 1px solid var(--steel);
+  margin: 12px 0;
+  padding: 8px 12px;
+}
+
+.autopsy__steps ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.autopsy__steps li {
+  margin: 6px 0;
+}
+
+.autopsy__script textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--steel);
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.autopsy__status {
+  margin-left: 12px;
+  color: var(--glow);
+}
+
+.autopsy__disclaimer {
+  color: var(--steel);
+  font-size: 0.85rem;
+}
+
+input[type="checkbox"]:focus-visible,
+.autopsy textarea:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}

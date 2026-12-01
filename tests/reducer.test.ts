@@ -60,11 +60,19 @@ describe("reducer", () => {
     expect(reducer(s, { type: "toggleStep", id: "a", index: -1 })).toBe(s);
   });
 
-  it("setLanguage also sets currency; setCurrency overrides", () => {
+  it("setLanguage sets the default currency only while empty; setCurrency overrides", () => {
     const id = reducer(defaultState(), { type: "setLanguage", language: "id" });
     expect(id).toMatchObject({ language: "id", currency: "IDR" });
     expect(reducer(id, { type: "setCurrency", currency: "USD" })).toMatchObject({ language: "id", currency: "USD" });
     expect(reducer(id, { type: "setLanguage", language: "en" })).toMatchObject({ language: "en", currency: "USD" });
+  });
+
+  it("setLanguage keeps the currency once subscriptions exist", () => {
+    const withSub = { ...defaultState(), subscriptions: [baseSub()] };
+    expect(reducer(withSub, { type: "setLanguage", language: "id" })).toMatchObject({
+      language: "id",
+      currency: withSub.currency,
+    });
   });
 
   it("import replaces valid state and ignores invalid", () => {

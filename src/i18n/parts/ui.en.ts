@@ -1,2 +1,25 @@
-/** Keys owned by the UI bot. Add keys here only. */
-export const uiEn = {} as const;
+﻿/** Keys owned by the UI bot. Add keys here only. */
+export const uiEn = {
+  "ui.room.label": "Morgue room",
+  "ui.room.drawers": "Drawers",
+  "ui.demo.load": "Load demo data",
+  "ui.drawer.open": "Pull drawer: {name}, {status}",
+  "ui.drawer.close": "Close drawer",
+  "ui.drawer.actions": "Actions for {name}",
+  "ui.drawer.hint": "Press Escape to close",
+  "ui.action.flag_life_support": "Life support",
+  "ui.tag.label": "Toe tag for {name}",
+  "ui.pulse.label": "Pulse {value} out of 100",
+  "ui.pulse.flat": "Pulse {value} out of 100, flatline",
+  "ui.pulse.suggest": "Weak pulse. Consider putting it on life support.",
+  "ui.zombie.warning": "It came back and is still charging you.",
+  "ui.board.title": "Chalkboard",
+  "ui.data.export": "Export JSON",
+  "ui.data.import": "Import JSON",
+  "ui.data.group": "Data",
+  "ui.import.error.too_large": "That file is too large to import.",
+  "ui.import.error.invalid_json": "That file is not valid JSON.",
+  "ui.import.error.wrong_version": "That file uses an unsupported version.",
+  "ui.import.error.invalid_state": "That file does not contain valid morgue data.",
+  "ui.import.error.read_failed": "The file could not be read.",
+} as const;

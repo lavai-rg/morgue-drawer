@@ -84,10 +84,17 @@ export function reducer(state: AppState, action: Action): AppState {
     }
     case "setLanguage":
       if (action.language !== "en" && action.language !== "id") return state;
+      // Language picks a default currency only while the morgue is empty.
+      // With subscriptions present, keep the currency so totals do not vanish.
       return {
         ...state,
         language: action.language,
-        currency: action.language === "id" ? "IDR" : "USD",
+        currency:
+          state.subscriptions.length === 0
+            ? action.language === "id"
+              ? "IDR"
+              : "USD"
+            : state.currency,
       };
     case "setCurrency":
       if (action.currency !== "USD" && action.currency !== "IDR") return state;

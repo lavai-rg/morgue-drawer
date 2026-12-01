@@ -1,0 +1,60 @@
+﻿.addpanel {
+  background: var(--panel);
+  border: 1px solid var(--steel);
+  padding: 16px;
+  color: var(--text);
+}
+
+.addpanel h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  color: var(--glow);
+}
+
+.addpanel__form,
+.addpanel__paste {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.addpanel input,
+.addpanel select,
+.addpanel textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--steel);
+  padding: 6px 8px;
+}
+
+.addpanel input:focus-visible,
+.addpanel select:focus-visible,
+.addpanel textarea:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+.addpanel [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.addpanel__error {
+  color: #e59a9a;
+}
+
+.addpanel__error::before {
+  content: "\26A0  ";
+}
+
+.addpanel__errors {
+  color: #e59a9a;
+  padding-left: 20px;
+}
+
+.addpanel__form button,
+.addpanel__paste button {
+  align-self: flex-start;
+  margin-top: 6px;
+}

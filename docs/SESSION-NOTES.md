@@ -11,9 +11,17 @@ Submit deadline: 4 Dec 2026, 14:00 PT. Max 3 people per team. Project must be bu
 - Stack: Vite, React, TypeScript, Vitest, fast-check. Static app, data in localStorage.
 
 ## Current state
-- Scaffold committed (git commit `Scaffold Morgue Drawer`). Typecheck, 15 tests and build pass.
-- Done: domain logic (money, status machine, pulse), i18n dictionaries, storage skeleton, specs, steering, hooks, README.
-- Not done: all real UI, reducer, paste import, autopsy templates, certificate, deploy, demo video, Devpost form.
+- Foundation, UI, Autopsy/Import and Certificate work are all merged and committed. Typecheck, 122 tests and build pass.
+- Browser smoke test (Edge, headless, production build) passed: demo data, open drawer with Enter, autopsy panel, declare dead, savings update, certificate PNG download, zombie flow, paste import with a bad line, EN/ID switch, no horizontal overflow at 390px.
+- Fixed after smoke test: switching language no longer changes the currency once subscriptions exist (totals used to drop to 0).
+- Not done: reduced-motion and contrast checks (U-8 still open), deploy, demo video, Devpost form, final polish.
+
+## Known polish items
+- Skull on the certificate touches the title; add spacing.
+- An open drawer sits in one narrow grid column and leaves empty space beside it; consider spanning the full row.
+- "Press Escape to close" hint overlaps the autopsy panel border.
+- Escape in the autopsy panel also closes the drawer.
+- Pasted amounts use "." as decimal separator only.
 
 ## Next steps (planned order)
 1. Foundation bot: morgue-core tasks S-3 to S-7 (`.kiro/specs/morgue-core/tasks.md`).
@@ -33,3 +41,4 @@ Submit deadline: 4 Dec 2026, 14:00 PT. Max 3 people per team. Project must be bu
 
 ## How to resume
 Open a terminal in `C:\Users\spice\morgue-drawer`, run `npm install` if `node_modules` is missing, then `npm test` to confirm a clean start. Tell the agent: "Read docs/SESSION-NOTES.md and BLUEPRINT.md, then start the Foundation bot."
+

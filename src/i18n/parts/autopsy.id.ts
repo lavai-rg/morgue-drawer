@@ -1,3 +1,38 @@
-import type { autopsyEn } from "./autopsy.en";
+﻿import type { autopsyEn } from "./autopsy.en";
 
-export const autopsyId: Record<keyof typeof autopsyEn, string> = {};
+export const autopsyId: Record<keyof typeof autopsyEn, string> = {
+  "autopsy.steps": "Daftar langkah pembatalan",
+  "autopsy.copy": "Salin",
+  "autopsy.copied": "Tersalin",
+  "autopsy.copyFailed": "Gagal menyalin. Pilih teksnya dan salin secara manual.",
+  "autopsy.close": "Tutup",
+  "autopsy.category": "Jenis: {category}",
+  "autopsy.category.streaming": "Streaming",
+  "autopsy.category.cloud": "Penyimpanan cloud",
+  "autopsy.category.fitness": "Kebugaran",
+  "autopsy.category.software": "Perangkat lunak",
+  "autopsy.category.other": "Lainnya",
+
+  "import.formTitle": "Tambah satu langganan",
+  "import.lastUsed": "Terakhir dipakai (opsional)",
+  "import.startedAt": "Tanggal mulai",
+  "import.amountHint": "Satuan utama, misalnya 9.99",
+  "import.pasteTitle": "Tempel daftar",
+  "import.pasteHint": "Satu per baris: nama, jumlah[, siklus]",
+  "import.pasteSubmit": "Impor daftar",
+  "import.added": "{count} ditambahkan",
+  "import.lineError": "Baris {line}: {message}",
+  "import.error.text_too_long": "Teks terlalu panjang.",
+  "import.error.too_many_lines": "Terlalu banyak baris. Sisanya dilewati.",
+  "import.error.line_too_long": "Baris ini terlalu panjang.",
+  "import.error.empty_name": "Isi nama.",
+  "import.error.name_too_long": "Nama terlalu panjang.",
+  "import.error.missing_amount": "Isi jumlah.",
+  "import.error.invalid_amount": "Jumlah harus berupa angka biasa.",
+  "import.error.non_positive_amount": "Jumlah harus lebih besar dari nol.",
+  "import.error.too_many_decimals": "Terlalu banyak angka desimal untuk mata uang ini.",
+  "import.error.amount_too_large": "Jumlah terlalu besar.",
+  "import.error.invalid_cycle": "Siklus harus weekly, monthly atau yearly.",
+  "import.error.too_many_fields": "Terlalu banyak kolom. Pakai nama, jumlah, siklus.",
+  "import.error.invalid_date": "Isi tanggal yang valid (YYYY-MM-DD).",
+};

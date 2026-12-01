@@ -1,3 +1,26 @@
-import type { uiEn } from "./ui.en";
+﻿import type { uiEn } from "./ui.en";
 
-export const uiId: Record<keyof typeof uiEn, string> = {};
+export const uiId: Record<keyof typeof uiEn, string> = {
+  "ui.room.label": "Kamar mayat",
+  "ui.room.drawers": "Laci",
+  "ui.demo.load": "Muat data contoh",
+  "ui.drawer.open": "Tarik laci: {name}, {status}",
+  "ui.drawer.close": "Tutup laci",
+  "ui.drawer.actions": "Aksi untuk {name}",
+  "ui.drawer.hint": "Tekan Escape untuk menutup",
+  "ui.action.flag_life_support": "Alat bantu hidup",
+  "ui.tag.label": "Toe tag untuk {name}",
+  "ui.pulse.label": "Denyut {value} dari 100",
+  "ui.pulse.flat": "Denyut {value} dari 100, garis datar",
+  "ui.pulse.suggest": "Denyut lemah. Pertimbangkan memasang alat bantu hidup.",
+  "ui.zombie.warning": "Langganan ini bangkit dan masih menagihmu.",
+  "ui.board.title": "Papan tulis",
+  "ui.data.export": "Ekspor JSON",
+  "ui.data.import": "Impor JSON",
+  "ui.data.group": "Data",
+  "ui.import.error.too_large": "Berkas terlalu besar untuk diimpor.",
+  "ui.import.error.invalid_json": "Berkas bukan JSON yang valid.",
+  "ui.import.error.wrong_version": "Berkas memakai versi yang tidak didukung.",
+  "ui.import.error.invalid_state": "Berkas tidak berisi data kamar mayat yang valid.",
+  "ui.import.error.read_failed": "Berkas tidak dapat dibaca.",
+};
