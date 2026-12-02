@@ -6,6 +6,8 @@ Morgue Drawer shows each subscription as a drawer in a morgue. Open a drawer to 
 
 Kiroween 2026, Costume Contest category.
 
+**Live demo:** https://remarkable-twilight-8ce294.netlify.app/ (click "Load demo data" to try it)
+
 ## Privacy
 No accounts and no bank access. Data stays in your browser (`localStorage`). Nothing is sent over the network.
 
@@ -25,8 +27,17 @@ English (default) and Indonesian. Switch with the EN | ID buttons.
 - Steering: `.kiro/steering/` (product, design system, data rules)
 - Hooks: `.kiro/hooks/` (run tests on save, accessibility check on UI save)
 
-## Status
-Scaffold: domain logic, i18n, storage skeleton, and tests are in place. UI features are tracked in the spec `tasks.md` files.
+## Features
+- Subscriptions as morgue drawers with toe tag, pulse line and status (alive, life support, deceased, zombie, resuscitated).
+- Autopsy panel with offline cancellation checklists and a copyable message (English and Indonesian).
+- Chalkboard with monthly spend, yearly spend and yearly savings.
+- Downloadable Certificate of Death (PNG).
+- Add one by one or paste a list. Export and import JSON.
+- USD and IDR. Keyboard accessible, with a reduced-motion fallback.
+- 130 unit and property tests (Vitest, fast-check).
+
+## Deploy
+Static site. Build with `npm run build` and publish the `dist` folder. `netlify.toml` is included.
 
 ## Disclaimer
 Cancellation guidance is general and offline. It is not legal or financial advice. Check each service's own cancellation page.
@@ -38,7 +49,7 @@ Cancellation guidance is general and offline. It is not legal or financial advic
 4. (1:05) Declare it dead. The chalkboard updates: "Saved $X per year".
 5. (1:30) Press "Still charging?" on another subscription. The drawer turns into a zombie.
 6. (1:50) Download the death certificate.
-7. (2:10) Show the `.kiro` folder and one hook that runs the tests.
+7. (2:10) Show the `.kiro` folder: specs, steering files and hooks.
 
 ## Bahasa Indonesia
 Morgue Drawer menampilkan setiap langganan sebagai laci kamar mayat. Buka laci, lalu nyatakan mati (batalkan) atau hidupkan kembali (pertahankan). Data hanya tersimpan di browser Anda.

@@ -30,7 +30,7 @@ Submit deadline: 4 Dec 2026, 14:00 PT. Max 3 people per team. Project must be bu
    - Autopsy and import bot: `src/features/autopsy/`, `src/features/import/` (U-5, U-6)
    - Certificate bot: `src/features/certificate/` (C-1 to C-3)
 3. Integrate, run `npm test` and `npm run build`, check the UI in a browser.
-4. Deploy (Netlify or GitHub Pages, needs the user's login), README polish, demo video (2-3 min), Devpost submission.
+4. Deploy (done on Netlify: https://remarkable-twilight-8ce294.netlify.app/; GitHub Pages workflow removed because the GitHub account was locked for a billing issue), README polish, demo video (2-3 min), Devpost submission.
 
 ## Open items
 - Hooks in `.kiro/hooks/*.kiro.hook` use the IDE format. Not verified that Kiro CLI loads them.
