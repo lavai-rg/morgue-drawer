@@ -25,7 +25,7 @@ English (default) and Indonesian. Switch with the EN | ID buttons.
 ## Built with Kiro
 - Specs: `.kiro/specs/` (morgue-core, drawer-ui, death-certificate)
 - Steering: `.kiro/steering/` (product, design system, data rules)
-- Hooks: `.kiro/hooks/` (run tests on save, accessibility check on UI save)
+- Hooks: `.kiro/hooks/` (test-on-save and accessibility-check hooks are defined; they were not triggered during this build)
 
 ## Features
 - Subscriptions as morgue drawers with toe tag, pulse line and status (alive, life support, deceased, zombie, resuscitated).

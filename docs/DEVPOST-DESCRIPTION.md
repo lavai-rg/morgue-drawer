@@ -22,7 +22,7 @@ The UI is a real tool, not only a skin:
 ## How we built it with Kiro
 We worked spec-first in Kiro CLI.
 - **Specs:** three specs (core logic, drawer UI, death certificate) with requirements, design and tasks.
-- **Steering:** three steering files for the product tone, the design system (including accessibility rules) and the data rules (money, status machine, pulse).
+- **Steering:** three steering files for the product tone, the design system (including accessibility rules) and the data rules (money, status machine, pulse). Every agent was told to read and follow them.
 - **Parallel agents:** after a foundation agent built the logic layer, three sub-agents worked in parallel on separate folders (UI, autopsy and import, certificate). We split the translation files per agent so they never edited the same file. A final polish agent handled layout, accessibility and deploy setup.
 - **Tests:** property-based tests with fast-check cover money conversion, the status machine, pulse, import and export round-trips, and English/Indonesian translation parity. The suite has 130 tests.
 - **Browser checks:** we ran the production build in a real browser to test the full flow, including keyboard use, reduced motion, contrast measurements, certificate download and the live site.
@@ -47,7 +47,7 @@ Specs and steering files keep several agents consistent. Real-browser checks fin
 - Reminders before renewal dates.
 
 ## Built with
-React, TypeScript, Vite, Vitest, fast-check, Netlify, Kiro (specs, steering, hooks, sub-agents).
+React, TypeScript, Vite, Vitest, fast-check, Netlify, Kiro (specs, steering, sub-agents).
 
 ## Links
 - Live app: https://remarkable-twilight-8ce294.netlify.app/
